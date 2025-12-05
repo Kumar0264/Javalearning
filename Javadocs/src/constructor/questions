@@ -1,0 +1,31 @@
+### 🔹 Task 2: `BankAccount` Class
+
+* Fields: `accountNumber`, `holderName`, `balance`.
+* Provide:
+
+  * A parameterized constructor to set details.
+  * A copy constructor to create a new account with the same details.
+* In `main()`, create one account and clone it using the copy constructor.
+
+---
+### 🔹 Task 3: `Car` Class (Constructor Overloading)
+
+* Fields: `brand`, `model`, `year`.
+* Provide:
+
+  * A constructor with no parameters (default values).
+  * A constructor with brand & model.
+  * A constructor with all 3 fields.
+* In `main()`, create objects using all three constructors.
+
+---
+
+### 🔹 Task 4: `Student` with `this()` Constructor Chaining
+
+* Fields: `name`, `age`, `marks`.
+* Use constructor **chaining** with `this()`:
+
+  * `Student()` → sets default.
+  * `Student(String name)` → calls default, sets name.
+  * `Student(String name, int age, int marks)` → calls above constructor, sets all.
+* In `main()`, create students with different constructors.

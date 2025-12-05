@@ -1,0 +1,136 @@
+Perfect 👍
+Let’s make *one single Java program* that clearly shows how public, private, protected, and default (no modifier) work.
+
+I’ll write a small example with two packages:
+
+---
+
+### 📂 Package 1 → accessmodifiers
+
+java
+// File: Animal.java
+package accessmodifiers;
+
+public class Animal {
+    // 1. public → accessible everywhere
+    public String publicVar = "I am Public";
+
+    // 2. private → only inside this class
+    private String privateVar = "I am Private";
+
+    // 3. protected → inside same package + subclasses in other packages
+    protected String protectedVar = "I am Protected";
+
+    // 4. default (no modifier) → only inside same package
+    String defaultVar = "I am Default";
+
+    public void display() {
+        System.out.println("Inside Animal class:");
+        System.out.println(publicVar);
+        System.out.println(privateVar);
+        System.out.println(protectedVar);
+        System.out.println(defaultVar);
+    }
+}
+
+
+java
+// File: SamePackageTest.java
+package accessmodifiers;
+
+public class SamePackageTest {
+    public static void main(String[] args) {
+        Animal a = new Animal();
+        System.out.println("From SamePackageTest:");
+
+        System.out.println(a.publicVar);     // ✅ Allowed
+        // System.out.println(a.privateVar); // ❌ Not allowed
+        System.out.println(a.protectedVar);  // ✅ Allowed (same package)
+        System.out.println(a.defaultVar);    // ✅ Allowed (same package)
+
+        a.display();
+    }
+}
+
+
+---
+
+### 📂 Package 2 → other
+
+java
+// File: Dog.java
+package other;
+import accessmodifiers.Animal;
+
+public class Dog extends Animal {
+    public void show() {
+        System.out.println("From Dog (subclass in another package):");
+
+        System.out.println(publicVar);     // ✅ Allowed
+        // System.out.println(privateVar); // ❌ Not allowed
+        System.out.println(protectedVar);  // ✅ Allowed (because subclass)
+        // System.out.println(defaultVar); // ❌ Not allowed (different package)
+    }
+}
+
+
+java
+// File: OtherPackageTest.java
+package other;
+import accessmodifiers.Animal;
+
+public class OtherPackageTest {
+    public static void main(String[] args) {
+        Animal a = new Animal();
+        Dog d = new Dog();
+
+        System.out.println("From OtherPackageTest:");
+
+        System.out.println(a.publicVar);     // ✅ Allowed
+        // System.out.println(a.privateVar); // ❌ Not allowed
+        // System.out.println(a.protectedVar); // ❌ Not allowed (not subclass, different package)
+        // System.out.println(a.defaultVar);   // ❌ Not allowed (different package)
+
+        d.show(); // show() method in Dog prints protectedVar
+    }
+}
+
+
+---
+
+### ✅ Output (when you run step by step)
+
+
+From SamePackageTest:
+I am Public
+I am Protected
+I am Default
+Inside Animal class:
+I am Public
+I am Private
+I am Protected
+I am Default
+
+From OtherPackageTest:
+I am Public
+From Dog (subclass in another package):
+I am Public
+I am Protected
+
+
+---
+
+### 🔑 Summary in One Table:
+
+| Modifier    | Same Class | Same Package | Subclass (diff pkg) | Other Package |
+| ----------- | ---------- | ------------ | ------------------- | ------------- |
+| public    | ✅          | ✅            | ✅                   | ✅             |
+| private   | ✅          | ❌            | ❌                   | ❌             |
+| protected | ✅          | ✅            | ✅ (use inheritance) | ❌             |
+| default   | ✅          | ✅            | ❌                   | ❌             |
+
+---
+
+👉 This *one program with two packages* shows all 4 modifiers in action.
+
+Would you like me to **merge this into a single .java file** (without packages) for quicker practice?

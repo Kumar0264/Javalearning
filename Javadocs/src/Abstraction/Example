@@ -1,0 +1,58 @@
+Quick Analogy
+
+Abstraction = ATM Screen → You only see “Withdraw, Deposit, Check Balance” (what it does).
+
+Encapsulation = Bank Database → Your PIN and Balance are private, accessed only through secure methods (how data is hidden).
+
+👉 Simple way to remember:
+
+Abstraction → Hides implementation.
+
+Encapsulation → Hides data.
+
+
+
+Abs(Hides Imp)
+
+// Abstraction using Interface
+interface Vehicle {
+    void start();  // Only declares WHAT needs to be done
+}
+
+class Car implements Vehicle {
+    public void start() {
+        System.out.println("Car starts with a key."); // HOW it's done
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Vehicle v = new Car();
+        v.start();  // User knows only start(), not HOW it works
+    }
+}
+
+
+Encapsulation Hides data
+
+class BankAccount {
+    private double balance;  // data hidden
+
+    public void deposit(double amount) {   // controlled access
+        if (amount > 0) {
+            balance += amount;
+        }
+    }
+
+    public double getBalance() {  // only way to see balance
+        return balance;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        BankAccount acc = new BankAccount();
+        acc.deposit(5000);
+        System.out.println("Balance: " + acc.getBalance());
+    }
+}
